@@ -1,0 +1,22 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+*.iml
+.vscode/
+
+# Secretos y firma: NUNCA versionar
+android/key.properties
+android/app/google-services.json
+lib/firebase_options.dart
+*.jks
+*.keystore
+*.p12
+serviceAccount*.json
+*-adminsdk-*.json
+.env
+.firebaserc
+firebase.json
