@@ -1,0 +1,5 @@
+# Copiar a android/key.properties (NO se versiona). Valores ficticios:
+storePassword=CAMBIAR_CLAVE_STORE
+keyPassword=CAMBIAR_CLAVE_KEY
+keyAlias=senalvial
+storeFile=/ruta/absoluta/fuera-del-repo/senalvial-release.jks

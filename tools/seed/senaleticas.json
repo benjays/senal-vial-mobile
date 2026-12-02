@@ -1,0 +1,7 @@
+[
+  {"id":"SIG-0001","codigoQR":"SV:SIG-0001","nombre":"Pare R1","descripcion":"Señal reglamentaria PARE, 60 cm, poste galvanizado.","ubicacionTexto":"Av. Angamos con Calle Bolívar, Antofagasta","estadoActual":"bueno","activa":true,"fechaInstalacion":"2024-03-12"},
+  {"id":"SIG-0002","codigoQR":"SV:SIG-0002","nombre":"Ceda el paso R2","descripcion":"Señal reglamentaria CEDA EL PASO, 60 cm.","ubicacionTexto":"Av. Argentina esq. Latorre, Antofagasta","estadoActual":"regular","activa":true,"fechaInstalacion":"2023-11-05"},
+  {"id":"SIG-0003","codigoQR":"SV:SIG-0003","nombre":"Velocidad máxima 50 km/h","descripcion":"Señal reglamentaria de velocidad, 60 cm.","ubicacionTexto":"Ruta 1, km 3, sector costero","estadoActual":"malo","activa":true,"fechaInstalacion":"2022-07-21"},
+  {"id":"SIG-0004","codigoQR":"SV:SIG-0004","nombre":"Cruce peatonal P-4","descripcion":"Señal preventiva de cruce peatonal fluorescente.","ubicacionTexto":"Frente a Escuela Básica N° 12","estadoActual":"bueno","activa":true,"fechaInstalacion":"2025-01-30"},
+  {"id":"SIG-0005","codigoQR":"SV:SIG-0005","nombre":"Zona escolar","descripcion":"Señal preventiva zona escolar, 75 cm.","ubicacionTexto":"Calle Sucre 1200","estadoActual":"regular","activa":false,"fechaInstalacion":"2021-09-14"}
+]
