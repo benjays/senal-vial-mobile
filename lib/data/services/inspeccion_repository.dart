@@ -1,17 +1,15 @@
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_storage/firebase_storage.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../models/estado_conservacion.dart';
 import '../models/inspeccion.dart';
 
 class InspeccionRepository {
-  InspeccionRepository({FirebaseFirestore? db, FirebaseStorage? storage})
-      : _db = db ?? FirebaseFirestore.instance,
-        _storage = storage ?? FirebaseStorage.instance;
+  InspeccionRepository({FirebaseFirestore? db})
+      : _db = db ?? FirebaseFirestore.instance;
   final FirebaseFirestore _db;
-  final FirebaseStorage _storage;
 
   static const _timeout = Duration(seconds: 20);
 
@@ -27,8 +25,21 @@ class InspeccionRepository {
     return snap.docs.map(Inspeccion.fromDoc).toList();
   }
 
-  /// Guarda foto en Storage y luego inspección + estado actual en una
+  /// Copia la foto a la carpeta privada de la app:
+  /// <documentos de la app>/inspecciones/<senaleticaId>/<inspeccionId>.jpg
+  Future<String> _guardarFotoLocal(
+      File foto, String senaleticaId, String inspeccionId) async {
+    final base = await getApplicationDocumentsDirectory();
+    final dir = Directory('${base.path}/inspecciones/$senaleticaId');
+    await dir.create(recursive: true);
+    final destino = '${dir.path}/$inspeccionId.jpg';
+    await foto.copy(destino);
+    return destino;
+  }
+
+  /// Guarda la foto en el dispositivo y luego inspección + estado actual en una
   /// transacción (falla si no hay red, así no se informa éxito falso).
+  /// Si la transacción falla, se elimina la copia local para no dejar huérfanos.
   Future<Inspeccion> guardar({
     required String senaleticaId,
     required String tecnicoUid,
@@ -40,22 +51,8 @@ class InspeccionRepository {
   }) async {
     final ref = _db.collection('inspecciones').doc(); // ID estable
     String? fotoPath;
-    String? fotoUrl;
-
     if (foto != null) {
-      fotoPath = 'inspecciones/$senaleticaId/${ref.id}.jpg';
-      final sref = _storage.ref(fotoPath);
-      await sref
-          .putFile(
-            foto,
-            SettableMetadata(contentType: 'image/jpeg', customMetadata: {
-              'senaleticaId': senaleticaId,
-              'inspeccionId': ref.id,
-              'tecnicoUid': tecnicoUid,
-            }),
-          )
-          .timeout(const Duration(seconds: 60));
-      fotoUrl = await sref.getDownloadURL().timeout(_timeout);
+      fotoPath = await _guardarFotoLocal(foto, senaleticaId, ref.id);
     }
 
     final insp = Inspeccion(
@@ -68,14 +65,23 @@ class InspeccionRepository {
       observacion: observacion.trim(),
       recomendacion: recomendacion.trim(),
       fotoPath: fotoPath,
-      fotoUrl: fotoUrl,
+      fotoAlmacenamiento: fotoPath == null ? null : 'dispositivo',
     );
 
-    await _db.runTransaction((tx) async {
-      tx.set(ref, insp.toMap());
-      tx.update(_db.collection('senaleticas').doc(senaleticaId),
-          {'estadoActual': estado.name});
-    }).timeout(_timeout);
+    try {
+      await _db.runTransaction((tx) async {
+        tx.set(ref, insp.toMap());
+        tx.update(_db.collection('senaleticas').doc(senaleticaId),
+            {'estadoActual': estado.name});
+      }).timeout(_timeout);
+    } catch (_) {
+      if (fotoPath != null) {
+        try {
+          await File(fotoPath).delete();
+        } catch (_) {}
+      }
+      rethrow;
+    }
     return insp;
   }
 }

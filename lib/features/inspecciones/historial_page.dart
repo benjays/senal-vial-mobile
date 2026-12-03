@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -75,24 +77,9 @@ class _HistorialPageState extends State<HistorialPage> {
                       Text('Recomendación: ${it.recomendacion}',
                           style: const TextStyle(fontStyle: FontStyle.italic)),
                     ],
-                    if (it.fotoUrl != null) ...[
+                    if (it.fotoPath != null) ...[
                       const SizedBox(height: 8),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: Image.network(it.fotoUrl!,
-                            height: 160,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                            semanticLabel: 'Fotografía de la inspección',
-                            loadingBuilder: (c, w, p) => p == null
-                                ? w
-                                : const SizedBox(
-                                    height: 160,
-                                    child: Center(child: CircularProgressIndicator())),
-                            errorBuilder: (c, e, s) => const SizedBox(
-                                height: 60,
-                                child: Center(child: Text('No se pudo cargar la foto')))),
-                      ),
+                      _FotoLocal(path: it.fotoPath!),
                     ],
                   ]),
                 ),
@@ -101,6 +88,30 @@ class _HistorialPageState extends State<HistorialPage> {
           );
         },
       ),
+    );
+  }
+}
+
+/// Foto guardada en el dispositivo. Si el archivo no existe (otro teléfono o
+/// datos borrados) se informa en vez de fallar.
+class _FotoLocal extends StatelessWidget {
+  const _FotoLocal({required this.path});
+  final String path;
+
+  @override
+  Widget build(BuildContext context) {
+    final file = File(path);
+    if (!file.existsSync()) {
+      return const Text('Foto no disponible en este dispositivo.',
+          style: TextStyle(fontStyle: FontStyle.italic));
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: Image.file(file,
+          height: 160,
+          width: double.infinity,
+          fit: BoxFit.cover,
+          semanticLabel: 'Fotografía de la inspección'),
     );
   }
 }

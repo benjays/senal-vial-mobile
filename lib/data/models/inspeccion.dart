@@ -13,7 +13,7 @@ class Inspeccion {
     required this.observacion,
     this.recomendacion = '',
     this.fotoPath,
-    this.fotoUrl,
+    this.fotoAlmacenamiento,
   });
 
   final String id;
@@ -25,7 +25,8 @@ class Inspeccion {
   final String observacion;
   final String recomendacion;
   final String? fotoPath;
-  final String? fotoUrl;
+  /// 'dispositivo' cuando la foto vive en el teléfono (sin Firebase Storage).
+  final String? fotoAlmacenamiento;
 
   factory Inspeccion.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? <String, dynamic>{};
@@ -41,7 +42,7 @@ class Inspeccion {
       observacion: (d['observacion'] as String?) ?? '',
       recomendacion: (d['recomendacion'] as String?) ?? '',
       fotoPath: d['fotoPath'] as String?,
-      fotoUrl: d['fotoUrl'] as String?,
+      fotoAlmacenamiento: d['fotoAlmacenamiento'] as String?,
     );
   }
 
@@ -55,6 +56,6 @@ class Inspeccion {
         'observacion': observacion,
         'recomendacion': recomendacion,
         'fotoPath': fotoPath,
-        'fotoUrl': fotoUrl,
+        'fotoAlmacenamiento': fotoAlmacenamiento,
       };
 }
