@@ -22,7 +22,7 @@ Flutter ≥ 3.22 / Dart ≥ 3.4, Android minSdk 23. Dependencias (justificación
 Ver `specs/04-data-model.md`. La foto se guarda en `<documentos de la app>/inspecciones/{senaleticaId}/{inspeccionId}.jpg` y Firestore guarda `fotoPath` y `fotoAlmacenamiento: dispositivo`.
 
 ### Decisión de fotos
-Firebase Storage exige plan Blaze (tarjeta de facturación), por eso las fotos quedan en el dispositivo. **Limitación:** no se sincronizan ni se ven desde otro teléfono; si se desinstala la app se pierden. Se aparta del requisito "ruta de Firebase Storage" de la guía (decisión informada al docente: _completar_).
+Firebase Storage exige plan Blaze (tarjeta de facturación), por eso las fotos quedan en el dispositivo. **Limitación:** no se sincronizan ni se ven desde otro teléfono; si se desinstala la app se pierden. Se aparta del requisito "ruta de Firebase Storage" de la guía 
 
 ## Seguridad
 Reglas en `firestore.rules` (`storage.rules` queda como referencia, no se usa). Permisos Android: `CAMERA`, `INTERNET`. No se versionan `google-services.json`, `firebase_options.dart`, keystore ni `key.properties`.
