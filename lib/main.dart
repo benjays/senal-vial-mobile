@@ -9,8 +9,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // Sin cache offline: RF-38/39/40 están excluidos y así una escritura sin
-  // red no se reporta como éxito falso (TC-11).
+  // red no se reporta como éxito falso (TC-11)
   FirebaseFirestore.instance.settings =
       const Settings(persistenceEnabled: false);
   runApp(const SenalVialApp());
 }
+
