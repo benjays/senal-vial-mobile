@@ -35,7 +35,7 @@ flutter build apk --release
 flutter build appbundle --release
 ```
 ## Release
-Enlace al GitHub Release: [v1.0.0](https://github.com/benjays/senal-vial-mobile/releases/tag/v1.0.0) · Notas: `CHANGELOG.md`
+Enlace al GitHub Release: [v1.0.1](https://github.com/benjays/senal-vial-mobile/releases/tag/v1.0.1) · Notas: `CHANGELOG.md`
 
 ## Pruebas
 `flutter test` y matriz manual en `specs/06-test-plan.md`.
