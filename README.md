@@ -29,7 +29,7 @@ Reglas en `firestore.rules` (`storage.rules` queda como referencia, no se usa). 
 
 ## Compilación (sin exponer secretos)
 ```
-keytool -genkey -v -keystore ~/senalvial-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias senalvial
+keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 # copiar tools/android/key.properties.example a android/key.properties y completar; configurar firma (tools/android/build.gradle.kts.snippet)
 flutter build apk --release
 flutter build appbundle --release
