@@ -1,6 +1,6 @@
 # Señal Vial Mobile
 
-App Android (Flutter) para que técnicos autenticados consulten señaléticas, escaneen su QR, registren inspecciones con foto y consulten el historial. Persistencia en Firebase (Auth, Firestore). Las fotos se guardan en el dispositivo (ver *Decisión de fotos*). Módulo CS-430-0.
+App Android (Flutter) para que técnicos autenticados consulten señaléticas, escaneen su QR, registren inspecciones con foto y consulten el historial. Persistencia en Firebase (Auth, Firestore). Las fotos se guardan en el dispositivo. Módulo CS-430-0.
 
 ## Alcance
 **Implementado:** RF-28, 29, 30, 31/32, 33/43, 34, 35, 37, 45. **No implementado (excluido):** RF-38, 39, 40, 41/42, 46 (offline, sincronización, generación de QR, reemplazo de QR).
